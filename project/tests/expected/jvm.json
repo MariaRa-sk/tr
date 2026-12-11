@@ -1,0 +1,40 @@
+{
+  "sqrt": [
+    ["main", ["0"], "0"],
+    ["main", ["15"], "3"],
+    ["main", ["81"], "9"],
+    ["main", ["10000"], "100"]
+  ],
+  "reverse": [
+    ["main", ["[9]", "1"], "[9]"],
+    ["main", ["[1,2,3,4,5]", "5"], "[5, 4, 3, 2, 1]"],
+    ["main", ["[10,20,30,40]", "4"], "[40, 30, 20, 10]"]
+  ],
+  "tuples": [
+    ["main", ["17", "5"], "[3, 2]"],
+    ["main", ["-17", "5"], "[-3, -2]"],
+    ["divmod", ["17", "0"], "ArithmeticException"]
+  ],
+  "runtime": [
+    ["alias", ["[2,3]"], "[2, 7, 2]"],
+    ["swap", ["3", "7"], "[7, 3]"],
+    ["shortCircuit", ["0"], "true"],
+    ["shortCircuit", ["10"], "false"],
+    ["shortCircuit", ["2"], "true"],
+    ["deadDivision", [], "ArithmeticException"],
+    ["deadRead", ["[4,5]"], "ArrayIndexOutOfBoundsException"],
+    ["writeOutOfBounds", ["[4,5]"], "ArrayIndexOutOfBoundsException"],
+    ["branch", ["-9"], "9"],
+    ["branch", ["2"], "2"],
+    ["parity", ["8"], "true"],
+    ["odd", ["8"], "false"],
+    ["wrap", [], "-2147483648"],
+    ["simplified", [], "17"],
+    ["inferredGrow", [], "[0, 0, 17, 4]"],
+    ["implicitGrow", [], "[0, 7]"],
+    ["emptyResult", [], "[]"],
+    ["implication", [], "true"],
+    ["class", ["10"], "11"],
+    ["keywordCall", ["20"], "21"]
+  ]
+}

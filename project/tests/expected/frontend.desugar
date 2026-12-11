@@ -1,0 +1,110 @@
+[
+  {
+    "name": "main",
+    "position": [
+      1,
+      1
+    ],
+    "params": [
+      {
+        "name": "a",
+        "position": [
+          1,
+          6
+        ],
+        "type": "array<int>"
+      }
+    ],
+    "returns": [
+      {
+        "name": "r",
+        "position": [
+          1,
+          24
+        ],
+        "type": "array<int>"
+      }
+    ],
+    "body": [
+      {
+        "node": "assign",
+        "position": [
+          2,
+          5
+        ],
+        "targets": [
+          {
+            "name": "r",
+            "position": [
+              2,
+              5
+            ],
+            "type": null
+          }
+        ],
+        "exprs": [
+          {
+            "node": "name",
+            "position": [
+              2,
+              9
+            ],
+            "value": "a"
+          }
+        ]
+      },
+      {
+        "node": "assign",
+        "position": [
+          3,
+          5
+        ],
+        "targets": [
+          {
+            "name": "r",
+            "position": [
+              3,
+              5
+            ],
+            "type": null
+          }
+        ],
+        "exprs": [
+          {
+            "node": "update",
+            "position": [
+              3,
+              5
+            ],
+            "args": [
+              {
+                "node": "name",
+                "position": [
+                  3,
+                  5
+                ],
+                "value": "r"
+              },
+              {
+                "node": "int",
+                "position": [
+                  3,
+                  7
+                ],
+                "value": 0
+              },
+              {
+                "node": "int",
+                "position": [
+                  3,
+                  12
+                ],
+                "value": 7
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]

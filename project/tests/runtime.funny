@@ -1,0 +1,91 @@
+alias(input: int[]) returns r: int[] {
+    r = input;
+    old = r;
+    r[0] = 7;
+    r = [old[0], r[0], input[0]];
+}
+
+copyOnly(input: int[]) returns r: int[] {
+    r = input;
+}
+
+swap(a: int, b: int) returns x: int, y: int {
+    x, y = a, b;
+    x, y = y, x;
+}
+
+shortCircuit(x: int) returns r: bool {
+    r = x == 0 or 10 / x > 1;
+}
+
+deadDivision() returns r: int {
+    unused = 1 / 0;
+    r = 1;
+}
+
+deadRead(a: int[]) returns r: int {
+    unused = a[length(a)];
+    r = 1;
+}
+
+writeOutOfBounds(a: int[]) returns r: int[] {
+    r = a;
+    r[-1] = 9;
+}
+
+branch(x: int) returns r: int {
+    if (x < 0) {
+        return -x;
+    } else {
+        return x;
+    }
+}
+
+parity(x: int) returns r: bool {
+    if (x == 0) {
+        return true;
+    }
+    r = odd(x - 1);
+}
+
+odd(x: int) returns r: bool {
+    if (x == 0) {
+        return false;
+    }
+    r = parity(x - 1);
+}
+
+wrap() returns r: int {
+    r = 2147483647 + 1;
+}
+
+simplified() returns r: int {
+    tmp = 8 * 2;
+    discarded = 8;
+    r = tmp + 1;
+}
+
+inferredGrow() returns r: int[] uses tmp {
+    before = length(tmp);
+    tmp[3] = 17;
+    r = [before, tmp[0], tmp[3], length(tmp)];
+}
+
+implicitGrow() returns r: int[] {
+    tmp[1] = 7;
+    r = tmp;
+}
+
+emptyResult() returns r: int[] {}
+
+implication() returns r: bool {
+    r = false -> true -> false;
+}
+
+class(a: int) returns r: int {
+    r = a + 1;
+}
+
+keywordCall(a: int) returns r: int {
+    r = class(a);
+}
